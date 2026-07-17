@@ -1,0 +1,27 @@
+Carpeta de imágenes de la intro — AV Blossoms
+================================================
+
+Las tarjetas que cruzan la pantalla al cargar el sitio (antes del telón)
+ya están conectadas para usar fotos de esta carpeta. Coloca cada archivo
+con este nombre EXACTO:
+
+  rosas.jpg
+  ramos-de-temporada.jpg
+  regalos-corporativos.jpg
+  ocasiones-especiales.jpg
+  el-arte-de-florecer.jpg
+  maison-florale.jpg
+  honduras.jpg
+
+(La tarjeta del logo no necesita nada nuevo — ya usa img/logo/logo.png.)
+
+Recomendaciones:
+- Formato vertical (más alto que ancho), idealmente 600x800px o similar
+  (proporción 3:4), para que se vean bien recortadas dentro de la tarjeta.
+- JPG o PNG, peso liviano (menos de 500KB cada una si se puede) para que
+  la intro cargue rápido.
+- No hace falta que el texto quede perfecto sobre la foto: cada tarjeta
+  ya tiene un degradado oscuro superpuesto para que el nombre se siga
+  leyendo bien encima de cualquier imagen.
+- Si falta algún archivo, esa tarjeta se ve con el fondo burgundy sólido
+  de siempre — no se rompe nada, así que puedes ir agregándolas de a poco.

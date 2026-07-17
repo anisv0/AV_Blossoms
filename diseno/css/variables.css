@@ -1,0 +1,17 @@
+/* ==========================================================================
+   VARIABLES DE MARCA — AV Blossoms
+   Colores, tipografías y curva de animación usados en todo el sitio.
+   Definidos según el manual de identidad (sección 2 del documento técnico).
+   ========================================================================== */
+
+:root{
+  --burgundy: #5B1A2C;       /* color principal — fondos de marca, botones */
+  --burgundy-light: #7a2d42; /* variante clara del burgundy, para degradados */
+  --beige: #E7DCC8;          /* color secundario — fondos de sección, tarjetas */
+  --gold: #B08D57;           /* acento — líneas, íconos, detalles, hover */
+  --gold-light: #d4b483;     /* variante clara del gold */
+  --noir: #2A1A1E;           /* texto principal / modo oscuro */
+  --blanc: #F7F2E9;          /* fondo base del sitio (modo claro) */
+
+  --ease: cubic-bezier(.22,.61,.36,1); /* curva de easing usada en animaciones */
+}

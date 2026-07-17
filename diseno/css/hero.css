@@ -1,0 +1,110 @@
+/* ==========================================================================
+   HERO — AV Blossoms
+   Sección de bienvenida a pantalla completa: video de fondo en loop,
+   pétalos flotantes, texto con entrada escalonada y botones principales.
+   ========================================================================== */
+
+.hero{
+  min-height:100vh;
+  display:flex; align-items:center;
+  /* Degradado de respaldo mientras carga el video, o si no se puede reproducir */
+  background:radial-gradient(130% 110% at 12% 15%, var(--burgundy-light) 0%, var(--burgundy) 42%, var(--noir) 100%);
+  color:var(--blanc);
+  position:relative;
+  overflow:hidden;
+}
+
+/* Video de fondo a pantalla completa — ver video/LEEME.txt */
+.hero-video-wrap{
+  position:absolute; inset:0; z-index:0; overflow:hidden;
+}
+.hero-video{
+  position:absolute; top:50%; left:50%;
+  width:100%; height:100%; object-fit:cover;
+  transform:translate(-50%,-50%);
+}
+/* Vela oscura sobre el video para que el texto sea legible */
+.hero-video-overlay{
+  position:absolute; inset:0;
+  background:
+    linear-gradient(180deg, rgba(42,26,30,0.55) 0%, rgba(42,26,30,0.4) 45%, rgba(42,26,30,0.72) 100%),
+    linear-gradient(90deg, rgba(91,26,44,0.35), transparent 55%);
+}
+
+/* Pétalos flotantes generados por js/inicio.js dentro de #petalField */
+.petal{
+  position:absolute; opacity:.65; pointer-events:none;
+  background:linear-gradient(135deg, var(--gold-light), var(--gold) 65%);
+  border-radius:0% 100% 0% 100%;
+  box-shadow:0 2px 6px rgba(42,26,30,0.25);
+  animation:drift linear infinite;
+  animation-fill-mode:backwards;
+  z-index:1;
+}
+@keyframes drift{
+  0%{ transform:translateY(110vh) rotate(var(--r, 0deg)); opacity:0; }
+  8%{ opacity:.6; }
+  50%{ transform:translateY(50vh) rotate(calc(var(--r, 0deg) + 160deg)) translateX(var(--sway, 0px)); }
+  92%{ opacity:.45; }
+  100%{ transform:translateY(-10vh) rotate(calc(var(--r, 0deg) + 340deg)); opacity:0; }
+}
+
+.hero-content{
+  max-width:680px; padding:0 32px; margin:90px auto 0; text-align:center;
+  position:relative; z-index:2;
+}
+.hero .eyebrow{ color:var(--gold-light); margin-bottom:22px; justify-content:center; }
+
+/* El texto entra recién cuando se cierra la intro (body.site-entered) */
+.hero h1{
+  font-size:64px; line-height:1.08; margin-bottom:22px;
+  opacity:0; transform:translateY(24px);
+  transition:opacity 1s var(--ease) .15s, transform 1s var(--ease) .15s;
+}
+.hero p.editorial{
+  font-size:23px; opacity:0; margin-bottom:40px; color:var(--beige);
+  transform:translateY(20px);
+  transition:opacity 1s var(--ease) .38s, transform 1s var(--ease) .38s;
+}
+.btn-row{
+  display:flex; gap:18px; justify-content:center; flex-wrap:wrap;
+  opacity:0; transform:translateY(20px);
+  transition:opacity 1s var(--ease) .6s, transform 1s var(--ease) .6s;
+}
+body.site-entered .hero h1,
+body.site-entered .hero p.editorial,
+body.site-entered .btn-row{
+  opacity:1; transform:translateY(0);
+}
+
+.btn{
+  padding:15px 34px; font-size:13px; text-transform:uppercase; letter-spacing:0.15em;
+  border-radius:2px; display:inline-block; border:1px solid transparent;
+  position:relative; overflow:hidden;
+  transition:transform .35s var(--ease), box-shadow .35s var(--ease), border-color .35s;
+}
+.btn-primary{ background:var(--gold); color:var(--noir); }
+.btn-primary:hover{ transform:translateY(-3px); box-shadow:0 14px 28px rgba(176,141,87,0.4); }
+.btn-outline{ border-color:rgba(247,242,233,0.55); color:var(--blanc); }
+.btn-outline:hover{ border-color:var(--gold); background:rgba(176,141,87,0.12); transform:translateY(-3px); }
+
+.scroll-cue{
+  position:absolute; bottom:34px; left:50%; transform:translateX(-50%);
+  display:flex; flex-direction:column; align-items:center; gap:8px;
+  color:var(--gold-light); font-size:10px; letter-spacing:.25em; text-transform:uppercase;
+  z-index:2;
+  opacity:0; transition:opacity 1s var(--ease) .9s;
+}
+body.site-entered .scroll-cue{ opacity:1; }
+.scroll-cue .line{
+  width:1px; height:36px; background:linear-gradient(var(--gold), transparent);
+  animation:cueMove 1.8s ease-in-out infinite;
+}
+@keyframes cueMove{
+  0%,100%{ transform:scaleY(1); opacity:.6; }
+  50%{ transform:scaleY(.5); opacity:1; }
+}
+
+@media (max-width: 900px){
+  .hero h1{ font-size:40px; }
+}

@@ -1,0 +1,23 @@
+Carpeta de video del hero — AV Blossoms
+=========================================
+
+El hero de inicio.html carga un video de fondo desde:
+  video/hero.mp4
+
+Ese archivo no está incluido (no puedo descargarlo automáticamente:
+el video vive en un CDN fuera de la lista de dominios permitidos
+para este entorno).
+
+Pasos:
+1. Abre este enlace (gratis, sin registro, sin marca de agua):
+   https://mixkit.co/free-stock-video/roses-bouquet-closeup-6824/
+2. Descarga el clip en la mejor calidad disponible (HD o 4K).
+3. Renómbralo a: hero.mp4
+4. Colócalo en esta carpeta (diseno/video/).
+5. Abre inicio.html y refresca — el video debería reproducirse
+   automáticamente en loop, sin sonido, de fondo en el hero.
+
+Si prefieres otro clip, cualquier video en formato .mp4 sirve —
+solo debe llamarse "hero.mp4" y quedar en esta carpeta. Funciona
+mejor un clip horizontal (16:9 o más ancho), de al menos 1920x1080,
+sin texto ni marcas de agua superpuestas.

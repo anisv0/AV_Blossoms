@@ -1,0 +1,111 @@
+/* ==========================================================================
+   INTERACTIVO — AV Blossoms
+   Todo lo que reacciona al mouse/toque en vez de solo al scroll.
+   No modifica el cursor del sistema. Lógica en js/interactivo.js.
+   ========================================================================== */
+
+/* ----- 1) Botones magnéticos ----- */
+.magnetic{ transition:transform .35s var(--ease), box-shadow .35s var(--ease), border-color .35s, color .35s; }
+
+/* ----- 2) Tarjetas con inclinación 3D + brillo ----- */
+.tilt{ transform-style:preserve-3d; will-change:transform; }
+.card-shine{
+  position:absolute; inset:0; pointer-events:none; opacity:0;
+  transition:opacity .5s var(--ease);
+  background:radial-gradient(circle at var(--mx,50%) var(--my,50%), rgba(255,255,255,0.4), transparent 55%);
+  mix-blend-mode:overlay;
+}
+.cat-card:hover .card-shine, .prod-img:hover .card-shine{ opacity:1; }
+
+/* ----- 3) Rastro de pétalos del cursor ----- */
+.trail-petal{
+  position:fixed; top:0; left:0; z-index:998; pointer-events:none;
+  width:7px; height:9px;
+  background:linear-gradient(135deg, var(--gold-light), var(--gold));
+  border-radius:0% 100% 0% 100%;
+  opacity:.85;
+  animation:trailFade 1s var(--ease) forwards;
+}
+@keyframes trailFade{
+  to{ opacity:0; transform:translate(var(--tx,0), calc(var(--ty,0) + 26px)) rotate(70deg) scale(.4); }
+}
+
+/* ----- 4) Carrusel de testimonios (arrastrable) ----- */
+.test-carousel{ position:relative; }
+.test-track{
+  display:flex; gap:26px;
+  overflow-x:auto; scroll-snap-type:x proximity;
+  cursor:grab; padding-bottom:6px;
+  scrollbar-width:none;
+}
+.test-track::-webkit-scrollbar{ display:none; }
+.test-track.dragging{ cursor:grabbing; scroll-snap-type:none; user-select:none; }
+.test-track .test-card{
+  flex:0 0 min(360px, 85vw);
+  scroll-snap-align:center;
+}
+
+.test-controls{
+  display:flex; align-items:center; justify-content:center; gap:22px; margin-top:38px;
+}
+.test-arrow{
+  width:42px; height:42px; border-radius:50%; border:1px solid var(--gold);
+  color:var(--burgundy); background:transparent;
+  display:flex; align-items:center; justify-content:center; font-size:15px;
+  cursor:pointer; transition:all .35s var(--ease);
+}
+.test-arrow:hover{ background:var(--burgundy); border-color:var(--burgundy); color:var(--blanc); transform:scale(1.08); }
+.test-dots{ display:flex; align-items:center; gap:8px; }
+.test-dot{
+  width:7px; height:7px; border-radius:50%; background:rgba(176,141,87,0.35);
+  transition:all .35s var(--ease); cursor:pointer;
+}
+.test-dot.active{ width:24px; border-radius:5px; background:var(--gold); }
+
+.drag-hint{
+  text-align:center; font-size:11px; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--gold); opacity:.75; margin-top:14px;
+}
+
+/* ----- 5) Filtros de productos ----- */
+.filter-pills{
+  display:flex; flex-wrap:wrap; gap:12px; justify-content:center; margin-bottom:44px;
+}
+.pill{
+  background:transparent; border:1px solid rgba(176,141,87,0.45); color:var(--noir);
+  padding:9px 20px; border-radius:30px; font-family:'Jost'; font-size:12px;
+  text-transform:uppercase; letter-spacing:.1em; cursor:pointer;
+  transition:all .35s var(--ease);
+}
+.pill:hover{ border-color:var(--gold); color:var(--burgundy); }
+.pill.active{ background:var(--burgundy); border-color:var(--burgundy); color:var(--blanc); }
+
+/* ----- 6) Acordeón de confianza ----- */
+.accordion{ max-width:760px; margin:0 auto; }
+.accordion-item{
+  border-bottom:1px solid rgba(176,141,87,0.3);
+}
+.accordion-head{
+  width:100%; background:none; border:none; cursor:pointer;
+  display:flex; align-items:center; gap:22px; padding:26px 4px;
+  font-family:'Jost'; text-align:left;
+}
+.acc-num{ font-family:'Bodoni Moda'; font-size:16px; color:var(--gold); flex:0 0 auto; }
+.acc-title{
+  flex:1; font-family:'Bodoni Moda'; font-size:20px; color:var(--noir);
+  transition:color .3s var(--ease);
+}
+.accordion-head:hover .acc-title{ color:var(--burgundy); }
+.acc-plus{
+  flex:0 0 auto; font-size:20px; color:var(--gold); font-weight:300;
+  transition:transform .4s var(--ease);
+}
+.accordion-item.open .acc-plus{ transform:rotate(135deg); }
+
+.accordion-body{
+  max-height:0; overflow:hidden;
+  transition:max-height .5s var(--ease), padding .5s var(--ease);
+  padding:0 4px;
+}
+.accordion-body p{ font-size:15px; opacity:.8; padding-bottom:26px; max-width:560px; }
+.accordion-item.open .accordion-body{ max-height:160px; }

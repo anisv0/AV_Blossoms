@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="es-HN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AV Blossoms — El arte de florecer</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400..900;1,400..900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<!-- Hoja de estilos dividida por responsabilidad — ver carpeta css/ -->
+<link rel="stylesheet" href="css/variables.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/animaciones.css">
+<link rel="stylesheet" href="css/header.css">
+<link rel="stylesheet" href="css/hero.css">
+<link rel="stylesheet" href="css/secciones.css">
+<link rel="stylesheet" href="css/footer.css">
+<link rel="stylesheet" href="css/interactivo.css">
+</head>
+<body>
+
+<!-- Pantalla de entrada: se comporta como una pequeña ceremonia antes del
+     sitio, no como un simple loader. Entra sola después de unos segundos
+     si el visitante no hace clic, para no bloquear a nadie. -->
+<div id="preloader">
+  <div class="pre-inner">
+    <!-- El texto se arma en dos frases, palabra por palabra, y cierra con
+         el logo real en vez de escribir "AV BLOSSOMS" — mismo ritmo que
+         la referencia, pero con la marca gráfica como remate. -->
+    <div class="pre-title">
+      <div class="pt-line pt-line1"><span class="pt-small">EL</span><span class="pt-big">ARTE</span></div>
+      <div class="pt-line pt-line2"><span class="pt-script">de</span><span class="pt-mid">florecer</span></div>
+      <div class="pt-line pt-line3"><img src="img/logo/logo.png" alt="AV Blossoms" class="pt-logo"></div>
+    </div>
+    <div class="pre-meta">Maison Florale · Honduras</div>
+    <div class="pre-spinner"></div>
+  </div>
+
+  <!-- Tarjetas que entran en 3D desde 8 direcciones distintas (no todas en
+       paralelo), giran mientras cruzan y se desvanecen sin aterrizar —
+       aproximación en CSS del video de referencia (ver #preloader.cards-in
+       en css/animaciones.css). Cada una define su propio recorrido con
+       --sx/--sy/--sz (entrada), --ex/--ey/--ez (salida), --rx/--ry/--rz
+       (giro), --s0/--s1 (tamaño) y --dur/--delay (tiempo). -->
+  <div class="pre-cards" id="preCards">
+    <div class="pre-card pre-card--photo" style="--sx:-900px; --sy:-680px; --sz:-850px; --ex:900px; --ey:680px; --ez:500px; --rx:70deg; --ry:-60deg; --rz:-18deg; --s0:.18; --s1:1.5; --dur:2.6s; --delay:0s; background-image:linear-gradient(180deg, rgba(42,26,30,.15), rgba(42,26,30,.8)), url('img/intro/rosas.jpg');"><span>Rosas</span></div>
+    <div class="pre-card pre-card--photo" style="--sx:120px; --sy:-780px; --sz:-800px; --ex:-100px; --ey:780px; --ez:450px; --rx:-60deg; --ry:50deg; --rz:10deg; --s0:.15; --s1:1.4; --dur:2.9s; --delay:.35s; background-image:linear-gradient(180deg, rgba(42,26,30,.15), rgba(42,26,30,.8)), url('img/intro/ramos-de-temporada.jpg');"><span>Ramos de temporada</span></div>
+    <div class="pre-card pre-card--photo" style="--sx:960px; --sy:-90px; --sz:-900px; --ex:-960px; --ey:90px; --ez:480px; --rx:65deg; --ry:55deg; --rz:-8deg; --s0:.2; --s1:1.6; --dur:2.4s; --delay:.7s; background-image:linear-gradient(180deg, rgba(42,26,30,.15), rgba(42,26,30,.8)), url('img/intro/regalos-corporativos.jpg');"><span>Regalos corporativos</span></div>
+    <div class="pre-card pre-card--photo" style="--sx:880px; --sy:700px; --sz:-820px; --ex:-880px; --ey:-700px; --ez:520px; --rx:-75deg; --ry:-50deg; --rz:16deg; --s0:.17; --s1:1.55; --dur:2.7s; --delay:.15s; background-image:linear-gradient(180deg, rgba(42,26,30,.15), rgba(42,26,30,.8)), url('img/intro/ocasiones-especiales.jpg');"><span>Ocasiones especiales</span></div>
+    <div class="pre-card pre-card--logo" style="--sx:60px; --sy:820px; --sz:-880px; --ex:-60px; --ey:-820px; --ez:560px; --rx:50deg; --ry:-45deg; --rz:-6deg; --s0:.14; --s1:1.7; --dur:3.1s; --delay:.5s;"><img src="img/logo/logo.png" alt="AV Blossoms"></div>
+    <div class="pre-card pre-card--photo" style="--sx:-900px; --sy:720px; --sz:-860px; --ex:900px; --ey:-720px; --ez:500px; --rx:-65deg; --ry:60deg; --rz:12deg; --s0:.16; --s1:1.5; --dur:2.8s; --delay:.9s; background-image:linear-gradient(180deg, rgba(42,26,30,.15), rgba(42,26,30,.8)), url('img/intro/el-arte-de-florecer.jpg');"><span>El arte de florecer</span></div>
+    <div class="pre-card pre-card--photo" style="--sx:-980px; --sy:-40px; --sz:-780px; --ex:980px; --ey:40px; --ez:430px; --rx:55deg; --ry:-70deg; --rz:-14deg; --s0:.19; --s1:1.35; --dur:2.3s; --delay:1.1s; background-image:linear-gradient(180deg, rgba(42,26,30,.15), rgba(42,26,30,.8)), url('img/intro/maison-florale.jpg');"><span>Maison Florale</span></div>
+    <div class="pre-card pre-card--photo" style="--sx:850px; --sy:-650px; --sz:-810px; --ex:-850px; --ey:650px; --ez:470px; --rx:-55deg; --ry:40deg; --rz:8deg; --s0:.2; --s1:1.4; --dur:2.5s; --delay:1.3s; background-image:linear-gradient(180deg, rgba(42,26,30,.15), rgba(42,26,30,.8)), url('img/intro/honduras.jpg');"><span>Honduras</span></div>
+  </div>
+</div>
+
+<header id="siteHeader">
+  <nav>
+    <div class="brand">
+      <img src="img/logo/logo.png" alt="AV Blossoms" class="brand-mark">
+      <div class="logo">AV BLOSSOMS<span>El arte de florecer</span></div>
+    </div>
+    <div class="nav-links">
+      <a href="#">Catálogo</a>
+      <a href="#">Sobre nosotros</a>
+      <a href="#">Envíos</a>
+      <a href="#">Contacto</a>
+    </div>
+    <a href="#" class="nav-cta magnetic"><span>Pedir por WhatsApp</span></a>
+  </nav>
+</header>
+
+<section class="hero">
+  <!-- Video de fondo a pantalla completa (ramo de rosas en loop, sin audio).
+       Coloca el archivo en video/hero.mp4 — ver video/LEEME.txt. -->
+  <div class="hero-video-wrap">
+    <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="img/logo/logo.png">
+      <source src="video/hero.mp4" type="video/mp4">
+    </video>
+    <div class="hero-video-overlay"></div>
+  </div>
+
+  <div id="petalField"></div>
+
+  <div class="hero-content">
+    <div class="eyebrow">Maison Florale · Honduras</div>
+    <h1>El arte de florecer.</h1>
+    <p class="editorial">Cada pétalo, elegido a mano para usted.</p>
+    <div class="btn-row">
+      <a href="#" class="btn btn-primary magnetic">Explorar catálogo</a>
+      <a href="#" class="btn btn-outline magnetic">Pedir por WhatsApp</a>
+    </div>
+  </div>
+  <div class="scroll-cue"><span>Descubrir</span><div class="line"></div></div>
+</section>
+
+<!-- Cinta continua, siempre en movimiento (no depende del scroll). -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span>El arte de florecer</span><span>✦</span>
+    <span>Rosas</span><span>✦</span>
+    <span>Ramos de temporada</span><span>✦</span>
+    <span>Regalos corporativos</span><span>✦</span>
+    <span>Ocasiones especiales</span><span>✦</span>
+    <span>El arte de florecer</span><span>✦</span>
+    <span>Rosas</span><span>✦</span>
+    <span>Ramos de temporada</span><span>✦</span>
+    <span>Regalos corporativos</span><span>✦</span>
+    <span>Ocasiones especiales</span><span>✦</span>
+  </div>
+</div>
+
+<section class="categories">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Colecciones</div>
+      <h2>Categorías destacadas</h2>
+    </div>
+    <div class="cat-bento stagger">
+      <div class="cat-card cat-big reveal tilt">
+        <span class="cat-index">01</span>
+        <div class="cat-arrow">→</div>
+        <span>Rosas</span>
+      </div>
+      <div class="cat-card reveal tilt">
+        <span class="cat-index">02</span>
+        <div class="cat-arrow">→</div>
+        <span>Ramos de temporada</span>
+      </div>
+      <div class="cat-card reveal tilt">
+        <span class="cat-index">03</span>
+        <div class="cat-arrow">→</div>
+        <span>Regalos corporativos</span>
+      </div>
+      <div class="cat-card cat-wide reveal tilt">
+        <span class="cat-index">04</span>
+        <div class="cat-arrow">→</div>
+        <span>Ocasiones especiales</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="concept">
+  <div class="container concept-split">
+    <div class="concept-main">
+      <div class="eyebrow reveal">El concepto</div>
+      <div class="concept-line"></div>
+      <blockquote class="reveal">"AV Blossoms no entrega flores. Entrega emoción, memoria y un instante de belleza que perdura."</blockquote>
+      <p class="reveal">Nacida de la visión de Ana Valle, AV Blossoms convierte el acto de regalar flores en una ceremonia de elegancia — presentación, exclusividad y una experiencia sin fricción, de principio a fin.</p>
+    </div>
+    <ul class="concept-facts stagger">
+      <li class="reveal"><span class="fact-num">01</span><span class="fact-text">Arreglos elegidos y armados a mano, uno por uno</span></li>
+      <li class="reveal"><span class="fact-num">02</span><span class="fact-text">Entrega programada por zona y franja horaria</span></li>
+      <li class="reveal"><span class="fact-num">03</span><span class="fact-text">Empaque de autor, pensado como parte del regalo</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="featured">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Más pedidos</div>
+      <h2>Productos destacados</h2>
+    </div>
+
+    <div class="filter-pills reveal" id="filterPills">
+      <button class="pill active" data-filter="todos">Todos</button>
+      <button class="pill" data-filter="aniversario">Aniversario</button>
+      <button class="pill" data-filter="cumpleanos">Cumpleaños</button>
+      <button class="pill" data-filter="corporativo">Corporativo</button>
+      <button class="pill" data-filter="romantico">Romántico</button>
+    </div>
+
+    <div class="prod-bento stagger" id="prodBento">
+      <div class="prod-card prod-feature reveal tilt" data-category="aniversario">
+        <div class="prod-img"><div class="prod-overlay"><span>Ver detalle</span></div></div>
+        <div class="prod-body">
+          <div class="prod-tag">Aniversario</div>
+          <div class="prod-name">Ramo Noir Velvet</div>
+          <p class="editorial prod-desc">Rosas de tono profundo, envueltas en burgundy, para el instante que se quiere recordar.</p>
+          <div class="prod-price">Desde L. 1,450</div>
+        </div>
+      </div>
+      <div class="prod-card reveal tilt" data-category="cumpleanos">
+        <div class="prod-img"><div class="prod-overlay"><span>Ver detalle</span></div></div>
+        <div class="prod-body">
+          <div class="prod-tag">Cumpleaños</div>
+          <div class="prod-name">Bouquet Blanc Pétale</div>
+          <div class="prod-price">Desde L. 980</div>
+        </div>
+      </div>
+      <div class="prod-card reveal tilt" data-category="corporativo">
+        <div class="prod-img"><div class="prod-overlay"><span>Ver detalle</span></div></div>
+        <div class="prod-body">
+          <div class="prod-tag">Corporativo</div>
+          <div class="prod-name">Arreglo Ejecutivo Gold</div>
+          <div class="prod-price">Desde L. 1,800</div>
+        </div>
+      </div>
+      <div class="prod-card reveal tilt" data-category="romantico">
+        <div class="prod-img"><div class="prod-overlay"><span>Ver detalle</span></div></div>
+        <div class="prod-body">
+          <div class="prod-tag">Romántico</div>
+          <div class="prod-name">Caja Burgundy Deluxe</div>
+          <div class="prod-price">Desde L. 2,100</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="testimonials">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Clientes</div>
+      <h2>Testimonios</h2>
+    </div>
+    <div class="test-carousel">
+      <div class="test-track" id="testTrack">
+        <div class="test-card">
+          <div class="test-quote">"</div>
+          <p class="editorial">Cada detalle se sintió pensado para el momento exacto. Una experiencia distinta a cualquier florería.</p>
+          <div class="test-name">— Claudia R., Tegucigalpa</div>
+        </div>
+        <div class="test-card">
+          <div class="test-quote">"</div>
+          <p class="editorial">El pedido por WhatsApp fue clarísimo y la entrega llegó puntual, con una presentación impecable.</p>
+          <div class="test-name">— Marco A., San Pedro Sula</div>
+        </div>
+        <div class="test-card">
+          <div class="test-quote">"</div>
+          <p class="editorial">Regalo corporativo perfecto: elegante, sobrio y memorable para nuestros clientes.</p>
+          <div class="test-name">— Fernanda L., Santa Bárbara</div>
+        </div>
+      </div>
+      <div class="test-controls">
+        <button class="test-arrow" data-dir="-1" aria-label="Anterior">←</button>
+        <div class="test-dots" id="testDots"></div>
+        <button class="test-arrow" data-dir="1" aria-label="Siguiente">→</button>
+      </div>
+      <div class="drag-hint">Arrastra o usa las flechas</div>
+    </div>
+  </div>
+</section>
+
+<section class="trust">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Confianza</div>
+      <h2>Una experiencia sin fricción</h2>
+    </div>
+    <div class="accordion reveal" id="trustAccordion">
+      <div class="accordion-item open">
+        <button class="accordion-head">
+          <span class="acc-num">01</span>
+          <span class="acc-title">Zonas de cobertura</span>
+          <span class="acc-plus">+</span>
+        </button>
+        <div class="accordion-body">
+          <p>Entregas en Tegucigalpa, San Pedro Sula, Santa Bárbara y zonas seleccionadas, configurables desde el panel de administración.</p>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-head">
+          <span class="acc-num">02</span>
+          <span class="acc-title">Entrega programada</span>
+          <span class="acc-plus">+</span>
+        </button>
+        <div class="accordion-body">
+          <p>Elija fecha y franja horaria según disponibilidad de su zona, evitando compromisos que no se puedan cumplir.</p>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-head">
+          <span class="acc-num">03</span>
+          <span class="acc-title">Pedido por WhatsApp</span>
+          <span class="acc-plus">+</span>
+        </button>
+        <div class="accordion-body">
+          <p>Arme su pedido en el sitio y envíelo directamente, sin pasarela de pago ni registros complicados.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-giant" aria-hidden="true">AV BLOSSOMS</div>
+  <div class="container">
+    <div class="footer-top reveal">
+      <div>
+        <div class="logo">AV BLOSSOMS</div>
+        <p class="footer-slogan">"El arte de florecer."</p>
+      </div>
+      <div>
+        <h4>Navegación</h4>
+        <ul>
+          <li><a href="#">Catálogo</a></li>
+          <li><a href="#">Sobre nosotros</a></li>
+          <li><a href="#">Preguntas frecuentes</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Información</h4>
+        <ul>
+          <li><a href="#">Política de envíos</a></li>
+          <li><a href="#">Contacto</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Síganos</h4>
+        <ul>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">WhatsApp</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 AV Blossoms — avblossoms.com · Honduras</div>
+  </div>
+</footer>
+
+<div id="scrollTop">↑</div>
+
+<!-- Lógica base: preloader, pétalos del hero, revelado al scroll — js/inicio.js -->
+<script src="js/inicio.js"></script>
+<!-- Interacciones: rosa del hero, botones magnéticos, tarjetas 3D,
+     rastro de pétalos, carrusel de testimonios — js/interactivo.js -->
+<script src="js/interactivo.js"></script>
+
+</body>
+</html>
